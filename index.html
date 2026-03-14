@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSE Hub — Learn Everything in Computer Science</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <nav>
+    <div class="logo"><span>&lt;CSE</span><span>Hub /&gt;</span></div>
+    <div class="search-wrap">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="search" placeholder="Search topics, resources, tools…" autocomplete="off">
+    </div>
+    <div class="nav-tags">
+      <span class="nav-tag" onclick="window.scrollTo(0,0)">Top</span>
+      <span class="nav-tag" onclick="filterCategory('all', this)">All</span>
+      <span class="nav-tag" onclick="filterCategory('free', this)">Free</span>
+      <span class="nav-tag" onclick="filterCategory('interactive', this)">Interactive</span>
+      <span class="nav-tag" onclick="filterCategory('practice', this)">Practice</span>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-tag">// your one-stop computer science learning hub</p>
+  <h1>Learn <em>everything</em><br>about CSE</h1>
+  <p>Curated links to the best learning resources across every major area of computer science — from fundamentals to cutting-edge specializations.</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">16</span><span class="stat-label">Categories</span></div>
+    <div class="stat"><span class="stat-num">70+</span><span class="stat-label">Sub-topics</span></div>
+    <div class="stat"><span class="stat-num">200+</span><span class="stat-label">Resources</span></div>
+  </div>
+</section>
+
+<!-- CONTAINER -->
+<div class="container">
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar" id="filterBar">
+    <button class="filter-btn active" onclick="filterSection('all', this)"><span class="dot"></span>All</button>
+    <button class="filter-btn" onclick="filterSection('programming', this)"><span class="dot"></span>Programming</button>
+    <button class="filter-btn" onclick="filterSection('dsa', this)"><span class="dot"></span>DSA</button>
+    <button class="filter-btn" onclick="filterSection('web', this)"><span class="dot"></span>Web Dev</button>
+    <button class="filter-btn" onclick="filterSection('databases', this)"><span class="dot"></span>Databases</button>
+    <button class="filter-btn" onclick="filterSection('ml', this)"><span class="dot"></span>ML / AI</button>
+    <button class="filter-btn" onclick="filterSection('datascience', this)"><span class="dot"></span>Data Science</button>
+    <button class="filter-btn" onclick="filterSection('security', this)"><span class="dot"></span>Security</button>
+    <button class="filter-btn" onclick="filterSection('cloud', this)"><span class="dot"></span>Cloud</button>
+    <button class="filter-btn" onclick="filterSection('systems', this)"><span class="dot"></span>Systems</button>
+    <button class="filter-btn" onclick="filterSection('mobile', this)"><span class="dot"></span>Mobile</button>
+    <button class="filter-btn" onclick="filterSection('devops', this)"><span class="dot"></span>DevOps</button>
+    <button class="filter-btn" onclick="filterSection('swe', this)"><span class="dot"></span>SWE</button>
+    <button class="filter-btn" onclick="filterSection('math', this)"><span class="dot"></span>Math</button>
+    <button class="filter-btn" onclick="filterSection('cp', this)"><span class="dot"></span>Competitive</button>
+    <button class="filter-btn" onclick="filterSection('career', this)"><span class="dot"></span>Career</button>
+  </div>
+
+  <div id="noResults" class="no-results">No results found for "<span id="searchTerm"></span>"</div>
+
+  <!-- ========== 1. PROGRAMMING LANGUAGES ========== -->
+  <section class="section" data-cat="programming" id="sec-programming">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon">💻</div>
+      <div>
+        <span class="section-title">Programming Languages</span>
+        <span class="section-count">// 8 languages</span>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">🐍 Python</span><span class="sub-badge">Beginner Friendly</span></div>
+        <div class="links-grid">
+          <a href="https://docs.python.org/3/tutorial/" target="_blank" class="link-card"><span class="link-name">Official Python Tutorial <span class="ext-icon">↗</span></span><span class="link-desc">The definitive Python documentation and tutorial from python.org</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag docs">docs</span></div></a>
+          <a href="https://realpython.com" target="_blank" class="link-card"><span class="link-name">Real Python <span class="ext-icon">↗</span></span><span class="link-desc">In-depth tutorials, articles, and courses for all Python levels</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span></div></a>
+          <a href="https://www.learnpython.org" target="_blank" class="link-card"><span class="link-name">LearnPython.org <span class="ext-icon">↗</span></span><span class="link-desc">Free interactive Python tutorial with in-browser exercises</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span></div></a>
+          <a href="https://www.codecademy.com/learn/learn-python-3" target="_blank" class="link-card"><span class="link-name">Codecademy Python 3 <span class="ext-icon">↗</span></span><span class="link-desc">Interactive Python 3 course with hands-on coding environment</span><div class="link-tags"><span class="link-tag interactive">interactive</span><span class="link-tag cert">cert</span></div></a>
+          <a href="https://cs50.harvard.edu/python/" target="_blank" class="link-card"><span class="link-name">CS50P — Harvard <span class="ext-icon">↗</span></span><span class="link-desc">Harvard's free Introduction to Programming with Python</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag video">video</span></div></a>
+          <a href="https://www.automate-the-boring-stuff.com" target="_blank" class="link-card"><span class="link-name">Automate the Boring Stuff <span class="ext-icon">↗</span></span><span class="link-desc">Practical Python programming for total beginners — free book</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+        </div>
+      </div>
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">⚡ JavaScript</span><span class="sub-badge">Web Essential</span></div>
+        <div class="links-grid">
+          <a href="https://javascript.info" target="_blank" class="link-card"><span class="link-name">The Modern JavaScript Tutorial <span class="ext-icon">↗</span></span><span class="link-desc">Comprehensive JS guide from basics to advanced — highly recommended</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide" target="_blank" class="link-card"><span class="link-name">MDN JavaScript Guide <span class="ext-icon">↗</span></span><span class="link-desc">Mozilla's authoritative JavaScript reference and guide</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag docs">docs</span></div></a>
+          <a href="https://eloquentjavascript.net" target="_blank" class="link-card"><span class="link-name">Eloquent JavaScript <span class="ext-icon">↗</span></span><span class="link-desc">A modern introduction to JavaScript — free online book</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+          <a href="https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures/" target="_blank" class="link-card"><span class="link-name">freeCodeCamp JS <span class="ext-icon">↗</span></span><span class="link-desc">300-hour JS curriculum with algorithms and data structures cert</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag cert">cert</span></div></a>
+          <a href="https://www.typescriptlang.org/docs/" target="_blank" class="link-card"><span class="link-name">TypeScript Docs <span class="ext-icon">↗</span></span><span class="link-desc">Official TypeScript handbook and reference documentation</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag docs">docs</span></div></a>
+        </div>
+      </div>
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">☕ Java</span><span class="sub-badge">OOP Classic</span></div>
+        <div class="links-grid">
+          <a href="https://docs.oracle.com/javase/tutorial/" target="_blank" class="link-card"><span class="link-name">Oracle Java Tutorials <span class="ext-icon">↗</span></span><span class="link-desc">Official Java SE tutorials from Oracle — comprehensive and thorough</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag docs">docs</span></div></a>
+          <a href="https://www.codecademy.com/learn/learn-java" target="_blank" class="link-card"><span class="link-name">Codecademy Java <span class="ext-icon">↗</span></span><span class="link-desc">Interactive Java course covering OOP, data structures, and more</span><div class="link-tags"><span class="link-tag interactive">interactive</span></div></a>
+          <a href="https://www.geeksforgeeks.org/java/" target="_blank" class="link-card"><span class="link-name">GeeksforGeeks Java <span class="ext-icon">↗</span></span><span class="link-desc">Extensive Java tutorials, examples, and interview questions</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+          <a href="https://hyperskill.org/tracks/1" target="_blank" class="link-card"><span class="link-name">JetBrains Academy Java <span class="ext-icon">↗</span></span><span class="link-desc">Project-based Java learning from JetBrains — build real apps</span><div class="link-tags"><span class="link-tag interactive">interactive</span><span class="link-tag practice">practice</span></div></a>
+        </div>
+      </div>
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">⚙️ C / C++</span><span class="sub-badge">Systems Power</span></div>
+        <div class="links-grid">
+          <a href="https://www.learncpp.com" target="_blank" class="link-card"><span class="link-name">LearnCpp.com <span class="ext-icon">↗</span></span><span class="link-desc">Free, thorough C++ tutorial site — considered the best free resource</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+          <a href="https://en.cppreference.com" target="_blank" class="link-card"><span class="link-name">cppreference.com <span class="ext-icon">↗</span></span><span class="link-desc">The definitive C and C++ reference documentation</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag docs">docs</span></div></a>
+          <a href="https://www.cs50.harvard.edu/x/" target="_blank" class="link-card"><span class="link-name">CS50x — Harvard <span class="ext-icon">↗</span></span><span class="link-desc">Harvard's intro CS course — starts with C, moves to Python and SQL</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag video">video</span></div></a>
+          <a href="https://www.geeksforgeeks.org/c-plus-plus/" target="_blank" class="link-card"><span class="link-name">GFG C++ <span class="ext-icon">↗</span></span><span class="link-desc">Comprehensive C++ tutorials covering STL, OOP, and competitive programming</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+        </div>
+      </div>
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">🦀 Rust</span><span class="sub-badge">Systems Modern</span></div>
+        <div class="links-grid">
+          <a href="https://doc.rust-lang.org/book/" target="_blank" class="link-card"><span class="link-name">The Rust Book <span class="ext-icon">↗</span></span><span class="link-desc">Official Rust programming language book — free online</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag docs">docs</span></div></a>
+          <a href="https://rustlings.cool" target="_blank" class="link-card"><span class="link-name">Rustlings <span class="ext-icon">↗</span></span><span class="link-desc">Small exercises to get used to reading and writing Rust code</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag practice">practice</span></div></a>
+          <a href="https://tourofrust.com" target="_blank" class="link-card"><span class="link-name">Tour of Rust <span class="ext-icon">↗</span></span><span class="link-desc">Step by step guide through Rust programming language features</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span></div></a>
+        </div>
+      </div>
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">🐹 Go / Golang</span><span class="sub-badge">Cloud Native</span></div>
+        <div class="links-grid">
+          <a href="https://go.dev/tour/" target="_blank" class="link-card"><span class="link-name">A Tour of Go <span class="ext-icon">↗</span></span><span class="link-desc">Official interactive tour of the Go programming language</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span></div></a>
+          <a href="https://gobyexample.com" target="_blank" class="link-card"><span class="link-name">Go by Example <span class="ext-icon">↗</span></span><span class="link-desc">Hands-on introduction to Go using annotated example programs</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+          <a href="https://www.boot.dev/courses/learn-golang" target="_blank" class="link-card"><span class="link-name">Boot.dev Go Course <span class="ext-icon">↗</span></span><span class="link-desc">Backend-focused Go course with interactive exercises</span><div class="link-tags"><span class="link-tag interactive">interactive</span></div></a>
+        </div>
+      </div>
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">🍎 Swift / Kotlin</span><span class="sub-badge">Mobile Native</span></div>
+        <div class="links-grid">
+          <a href="https://docs.swift.org/swift-book/" target="_blank" class="link-card"><span class="link-name">The Swift Programming Language <span class="ext-icon">↗</span></span><span class="link-desc">Official Apple Swift language reference — free</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag docs">docs</span></div></a>
+          <a href="https://developer.apple.com/tutorials/swiftui" target="_blank" class="link-card"><span class="link-name">SwiftUI Tutorials — Apple <span class="ext-icon">↗</span></span><span class="link-desc">Official SwiftUI tutorials from Apple for building iOS apps</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span></div></a>
+          <a href="https://kotlinlang.org/docs/getting-started.html" target="_blank" class="link-card"><span class="link-name">Kotlin Docs — JetBrains <span class="ext-icon">↗</span></span><span class="link-desc">Official Kotlin documentation and getting-started guide</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag docs">docs</span></div></a>
+          <a href="https://developer.android.com/kotlin" target="_blank" class="link-card"><span class="link-name">Android Kotlin Guide <span class="ext-icon">↗</span></span><span class="link-desc">Official Android development guide using Kotlin</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag docs">docs</span></div></a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== 2. DATA STRUCTURES & ALGORITHMS ========== -->
+  <section class="section" data-cat="dsa" id="sec-dsa">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon">🔢</div>
+      <div>
+        <span class="section-title">Data Structures & Algorithms</span>
+        <span class="section-count">// core foundation</span>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">📚 Learn DSA Theory</span></div>
+        <div class="links-grid">
+          <a href="https://www.geeksforgeeks.org/data-structures/" target="_blank" class="link-card"><span class="link-name">GeeksforGeeks DSA <span class="ext-icon">↗</span></span><span class="link-desc">The most comprehensive free DSA resource — arrays to graphs and beyond</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+          <a href="https://www.w3schools.com/dsa/" target="_blank" class="link-card"><span class="link-name">W3Schools DSA <span class="ext-icon">↗</span></span><span class="link-desc">Beginner-friendly DSA with interactive animations and examples</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span></div></a>
+          <a href="https://www.programiz.com/dsa" target="_blank" class="link-card"><span class="link-name">Programiz DSA <span class="ext-icon">↗</span></span><span class="link-desc">Clear explanations of DSA with code in multiple languages</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+          <a href="https://cp-algorithms.com" target="_blank" class="link-card"><span class="link-name">CP-Algorithms <span class="ext-icon">↗</span></span><span class="link-desc">Comprehensive algorithms reference — from basic to advanced competitive programming</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+          <a href="https://www.coursera.org/specializations/data-structures-algorithms" target="_blank" class="link-card"><span class="link-name">Coursera DSA Specialization <span class="ext-icon">↗</span></span><span class="link-desc">UC San Diego's 6-course DSA specialization — university level</span><div class="link-tags"><span class="link-tag cert">cert</span><span class="link-tag video">video</span></div></a>
+          <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/" target="_blank" class="link-card"><span class="link-name">MIT 6.006 Algorithms <span class="ext-icon">↗</span></span><span class="link-desc">MIT OpenCourseWare — Intro to Algorithms, free lecture videos & notes</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag video">video</span></div></a>
+        </div>
+      </div>
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">🎯 Practice & Interview Prep</span></div>
+        <div class="links-grid">
+          <a href="https://leetcode.com" target="_blank" class="link-card"><span class="link-name">LeetCode <span class="ext-icon">↗</span></span><span class="link-desc">The #1 platform for coding interview practice — 3000+ problems</span><div class="link-tags"><span class="link-tag practice">practice</span><span class="link-tag interactive">interactive</span></div></a>
+          <a href="https://www.hackerrank.com/domains/algorithms" target="_blank" class="link-card"><span class="link-name">HackerRank Algorithms <span class="ext-icon">↗</span></span><span class="link-desc">Algorithm challenges with structured difficulty progression</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag practice">practice</span></div></a>
+          <a href="https://neetcode.io" target="_blank" class="link-card"><span class="link-name">NeetCode <span class="ext-icon">↗</span></span><span class="link-desc">Curated LeetCode problems with video solutions — structured roadmap</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag video">video</span></div></a>
+          <a href="https://www.algomonster.com" target="_blank" class="link-card"><span class="link-name">AlgoMonster <span class="ext-icon">↗</span></span><span class="link-desc">Pattern-based DSA learning to crack coding interviews efficiently</span><div class="link-tags"><span class="link-tag interactive">interactive</span></div></a>
+          <a href="https://www.interviewbit.com/courses/programming/" target="_blank" class="link-card"><span class="link-name">InterviewBit <span class="ext-icon">↗</span></span><span class="link-desc">Topic-wise DSA practice with company-specific problem sets</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag practice">practice</span></div></a>
+          <a href="https://binarysearch.com" target="_blank" class="link-card"><span class="link-name">BinarySearch <span class="ext-icon">↗</span></span><span class="link-desc">Collaborative coding problem platform with real-time sessions</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag practice">practice</span></div></a>
+        </div>
+      </div>
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">🌀 Visualizations</span></div>
+        <div class="links-grid">
+          <a href="https://visualgo.net" target="_blank" class="link-card"><span class="link-name">VisuAlgo <span class="ext-icon">↗</span></span><span class="link-desc">Visualize data structures and algorithms through step-by-step animation</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span></div></a>
+          <a href="https://www.cs.usfca.edu/~galles/visualization/Algorithms.html" target="_blank" class="link-card"><span class="link-name">USFCA Data Structure Visualizations <span class="ext-icon">↗</span></span><span class="link-desc">Interactive visualizations for many data structures and algorithms</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span></div></a>
+          <a href="https://algorithm-visualizer.org" target="_blank" class="link-card"><span class="link-name">Algorithm Visualizer <span class="ext-icon">↗</span></span><span class="link-desc">Interactive platform for visualizing algorithms from code</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span></div></a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== 3. WEB DEVELOPMENT ========== -->
+  <section class="section" data-cat="web" id="sec-web">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon">🌐</div>
+      <div>
+        <span class="section-title">Web Development</span>
+        <span class="section-count">// frontend · backend · fullstack</span>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">🎨 HTML & CSS</span></div>
+        <div class="links-grid">
+          <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" class="link-card"><span class="link-name">MDN HTML Docs <span class="ext-icon">↗</span></span><span class="link-desc">The authoritative HTML reference by Mozilla — bookmark this</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag docs">docs</span></div></a>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" class="link-card"><span class="link-name">MDN CSS Docs <span class="ext-icon">↗</span></span><span class="link-desc">Comprehensive CSS reference and guides from Mozilla</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag docs">docs</span></div></a>
+          <a href="https://www.w3schools.com/html/" target="_blank" class="link-card"><span class="link-name">W3Schools HTML/CSS <span class="ext-icon">↗</span></span><span class="link-desc">Easy to follow tutorials for HTML and CSS with live code editors</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span></div></a>
+          <a href="https://css-tricks.com" target="_blank" class="link-card"><span class="link-name">CSS-Tricks <span class="ext-icon">↗</span></span><span class="link-desc">Deep dives into CSS techniques, flexbox, grid, and modern CSS</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+          <a href="https://cssgridgarden.com" target="_blank" class="link-card"><span class="link-name">CSS Grid Garden <span class="ext-icon">↗</span></span><span class="link-desc">Game to learn CSS Grid layout — 28 interactive levels</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span></div></a>
+          <a href="https://flexboxfroggy.com" target="_blank" class="link-card"><span class="link-name">Flexbox Froggy <span class="ext-icon">↗</span></span><span class="link-desc">Learn CSS flexbox through a fun game — 24 levels</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span></div></a>
+        </div>
+      </div>
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">⚛️ React / Next.js</span></div>
+        <div class="links-grid">
+          <a href="https://react.dev" target="_blank" class="link-card"><span class="link-name">React Official Docs <span class="ext-icon">↗</span></span><span class="link-desc">The new official React documentation — interactive and comprehensive</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag docs">docs</span><span class="link-tag interactive">interactive</span></div></a>
+          <a href="https://nextjs.org/learn" target="_blank" class="link-card"><span class="link-name">Next.js Learn <span class="ext-icon">↗</span></span><span class="link-desc">Official Next.js learning course — build a full-stack app from scratch</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span></div></a>
+          <a href="https://www.scrimba.com/learn/learnreact" target="_blank" class="link-card"><span class="link-name">Scrimba React Course <span class="ext-icon">↗</span></span><span class="link-desc">Interactive React course with challenges embedded in video tutorials</span><div class="link-tags"><span class="link-tag interactive">interactive</span></div></a>
+          <a href="https://epicreact.dev" target="_blank" class="link-card"><span class="link-name">Epic React — Kent C. Dodds <span class="ext-icon">↗</span></span><span class="link-desc">Advanced React workshops — patterns, performance, and testing</span><div class="link-tags"><span class="link-tag interactive">interactive</span></div></a>
+        </div>
+      </div>
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">🌿 Vue / Svelte / Angular</span></div>
+        <div class="links-grid">
+          <a href="https://vuejs.org/guide/introduction.html" target="_blank" class="link-card"><span class="link-name">Vue.js Official Guide <span class="ext-icon">↗</span></span><span class="link-desc">Official Vue 3 documentation with interactive playground</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag docs">docs</span></div></a>
+          <a href="https://svelte.dev/tutorial" target="_blank" class="link-card"><span class="link-name">Svelte Tutorial <span class="ext-icon">↗</span></span><span class="link-desc">Official interactive Svelte tutorial — learn in the browser</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span></div></a>
+          <a href="https://angular.dev/tutorials" target="_blank" class="link-card"><span class="link-name">Angular Tutorials <span class="ext-icon">↗</span></span><span class="link-desc">Official Angular learning path from basics to advanced patterns</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span></div></a>
+        </div>
+      </div>
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">🟩 Node.js / Express / APIs</span><span class="sub-badge">Backend</span></div>
+        <div class="links-grid">
+          <a href="https://nodejs.org/en/learn" target="_blank" class="link-card"><span class="link-name">Node.js Official Learn <span class="ext-icon">↗</span></span><span class="link-desc">Official Node.js learning guide for beginners and advanced devs</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag docs">docs</span></div></a>
+          <a href="https://expressjs.com/en/guide/routing.html" target="_blank" class="link-card"><span class="link-name">Express.js Guide <span class="ext-icon">↗</span></span><span class="link-desc">Official Express.js routing, middleware, and API building guide</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag docs">docs</span></div></a>
+          <a href="https://fastapi.tiangolo.com/tutorial/" target="_blank" class="link-card"><span class="link-name">FastAPI Tutorial <span class="ext-icon">↗</span></span><span class="link-desc">Official FastAPI tutorial — build high-performance Python APIs</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag docs">docs</span></div></a>
+          <a href="https://www.restapitutorial.com" target="_blank" class="link-card"><span class="link-name">REST API Tutorial <span class="ext-icon">↗</span></span><span class="link-desc">Learn RESTful API design principles and best practices</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+        </div>
+      </div>
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">🎒 Full-Stack Curricula</span></div>
+        <div class="links-grid">
+          <a href="https://www.theodinproject.com" target="_blank" class="link-card"><span class="link-name">The Odin Project <span class="ext-icon">↗</span></span><span class="link-desc">Free, open-source full-stack curriculum — one of the best free paths</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+          <a href="https://www.freecodecamp.org" target="_blank" class="link-card"><span class="link-name">freeCodeCamp <span class="ext-icon">↗</span></span><span class="link-desc">3000+ hours of free coding curriculum with certifications</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag cert">cert</span></div></a>
+          <a href="https://fullstackopen.com/en/" target="_blank" class="link-card"><span class="link-name">Full Stack Open — Helsinki <span class="ext-icon">↗</span></span><span class="link-desc">University of Helsinki's deep dive into modern web development</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+          <a href="https://www.codecademy.com/catalog/subject/web-development" target="_blank" class="link-card"><span class="link-name">Codecademy Web Dev <span class="ext-icon">↗</span></span><span class="link-desc">Structured web development paths from HTML to full-stack</span><div class="link-tags"><span class="link-tag interactive">interactive</span><span class="link-tag cert">cert</span></div></a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== 4. DATABASES ========== -->
+  <section class="section" data-cat="databases" id="sec-databases">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon">🗄️</div>
+      <div>
+        <span class="section-title">Databases</span>
+        <span class="section-count">// SQL · NoSQL · ORMs</span>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">📋 SQL Fundamentals</span></div>
+        <div class="links-grid">
+          <a href="https://www.w3schools.com/sql/" target="_blank" class="link-card"><span class="link-name">W3Schools SQL <span class="ext-icon">↗</span></span><span class="link-desc">Learn SQL syntax from scratch with interactive examples</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span></div></a>
+          <a href="https://sqlzoo.net" target="_blank" class="link-card"><span class="link-name">SQLZoo <span class="ext-icon">↗</span></span><span class="link-desc">Interactive SQL tutorials with real databases and exercises</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span></div></a>
+          <a href="https://mode.com/sql-tutorial/" target="_blank" class="link-card"><span class="link-name">Mode SQL Tutorial <span class="ext-icon">↗</span></span><span class="link-desc">SQL for data analysis — basic to advanced analytical queries</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+          <a href="https://www.selectstarsql.com" target="_blank" class="link-card"><span class="link-name">Select Star SQL <span class="ext-icon">↗</span></span><span class="link-desc">Interactive book to learn SQL — data journalism focused</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span></div></a>
+          <a href="https://pgexercises.com" target="_blank" class="link-card"><span class="link-name">PostgreSQL Exercises <span class="ext-icon">↗</span></span><span class="link-desc">Practical PostgreSQL exercises with real club database</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag practice">practice</span></div></a>
+        </div>
+      </div>
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">🍃 NoSQL / MongoDB</span></div>
+        <div class="links-grid">
+          <a href="https://learn.mongodb.com" target="_blank" class="link-card"><span class="link-name">MongoDB University <span class="ext-icon">↗</span></span><span class="link-desc">Free official MongoDB courses — from basics to aggregation and Atlas</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag cert">cert</span></div></a>
+          <a href="https://redis.io/learn" target="_blank" class="link-card"><span class="link-name">Redis Learn <span class="ext-icon">↗</span></span><span class="link-desc">Official Redis learning resources — caching, pub/sub, and data structures</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+          <a href="https://university.cockroachlabs.com" target="_blank" class="link-card"><span class="link-name">CockroachDB University <span class="ext-icon">↗</span></span><span class="link-desc">Free courses on distributed SQL databases</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+        </div>
+      </div>
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">🏗️ Database Design</span></div>
+        <div class="links-grid">
+          <a href="https://www.geeksforgeeks.org/dbms/" target="_blank" class="link-card"><span class="link-name">GFG DBMS <span class="ext-icon">↗</span></span><span class="link-desc">Database management systems — normalization, ER diagrams, transactions</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+          <a href="https://use-the-index-luke.com" target="_blank" class="link-card"><span class="link-name">Use The Index, Luke! <span class="ext-icon">↗</span></span><span class="link-desc">Free book on SQL indexing and performance optimization</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+          <a href="https://www.prisma.io/dataguide" target="_blank" class="link-card"><span class="link-name">Prisma Data Guide <span class="ext-icon">↗</span></span><span class="link-desc">In-depth guides on databases, data modeling, and SQL</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== 5. MACHINE LEARNING & AI ========== -->
+  <section class="section" data-cat="ml" id="sec-ml">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon">🤖</div>
+      <div>
+        <span class="section-title">Machine Learning & AI</span>
+        <span class="section-count">// ML · DL · NLP · LLMs</span>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">🎓 Foundational ML Courses</span></div>
+        <div class="links-grid">
+          <a href="https://www.coursera.org/specializations/machine-learning-introduction" target="_blank" class="link-card"><span class="link-name">ML Specialization — Andrew Ng <span class="ext-icon">↗</span></span><span class="link-desc">The legendary ML course by Andrew Ng — best starting point for ML</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag cert">cert</span><span class="link-tag video">video</span></div></a>
+          <a href="https://developers.google.com/machine-learning/crash-course" target="_blank" class="link-card"><span class="link-name">Google ML Crash Course <span class="ext-icon">↗</span></span><span class="link-desc">Free ML course from Google with TensorFlow — interactive exercises</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span></div></a>
+          <a href="https://www.fast.ai" target="_blank" class="link-card"><span class="link-name">fast.ai — Practical Deep Learning <span class="ext-icon">↗</span></span><span class="link-desc">Top-down practical deep learning — build things first, theory later</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag video">video</span></div></a>
+          <a href="https://www.deeplearning.ai" target="_blank" class="link-card"><span class="link-name">DeepLearning.AI <span class="ext-icon">↗</span></span><span class="link-desc">Andrew Ng's platform — specializations in DL, NLP, MLOps, and more</span><div class="link-tags"><span class="link-tag cert">cert</span><span class="link-tag video">video</span></div></a>
+          <a href="https://www.deeplearningbook.org" target="_blank" class="link-card"><span class="link-name">Deep Learning Book — Goodfellow <span class="ext-icon">↗</span></span><span class="link-desc">The canonical deep learning textbook — free online by Goodfellow et al.</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+        </div>
+      </div>
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">🔬 Frameworks & Libraries</span></div>
+        <div class="links-grid">
+          <a href="https://pytorch.org/tutorials/" target="_blank" class="link-card"><span class="link-name">PyTorch Tutorials <span class="ext-icon">↗</span></span><span class="link-desc">Official PyTorch tutorials — the framework of choice for research</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span></div></a>
+          <a href="https://www.tensorflow.org/tutorials" target="_blank" class="link-card"><span class="link-name">TensorFlow Tutorials <span class="ext-icon">↗</span></span><span class="link-desc">Official TensorFlow guides for building and training ML models</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+          <a href="https://scikit-learn.org/stable/tutorial/" target="_blank" class="link-card"><span class="link-name">Scikit-learn Tutorials <span class="ext-icon">↗</span></span><span class="link-desc">Python's most popular ML library — official tutorials and user guide</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag docs">docs</span></div></a>
+          <a href="https://huggingface.co/learn" target="_blank" class="link-card"><span class="link-name">Hugging Face Learn <span class="ext-icon">↗</span></span><span class="link-desc">Free courses on NLP, diffusion models, and RL with Transformers</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span></div></a>
+        </div>
+      </div>
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">🧠 LLMs & Generative AI</span></div>
+        <div class="links-grid">
+          <a href="https://www.deeplearning.ai/short-courses/" target="_blank" class="link-card"><span class="link-name">DeepLearning.AI Short Courses <span class="ext-icon">↗</span></span><span class="link-desc">Free 1-hour courses on LLMs, RAG, agents, and prompt engineering</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+          <a href="https://huggingface.co/learn/llm-course" target="_blank" class="link-card"><span class="link-name">LLM Course — Hugging Face <span class="ext-icon">↗</span></span><span class="link-desc">Comprehensive course on building and deploying large language models</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+          <a href="https://www.promptingguide.ai" target="_blank" class="link-card"><span class="link-name">Prompt Engineering Guide <span class="ext-icon">↗</span></span><span class="link-desc">Comprehensive guide to prompt engineering techniques for LLMs</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+          <a href="https://github.com/karpathy/nn-zero-to-hero" target="_blank" class="link-card"><span class="link-name">Neural Networks — Karpathy <span class="ext-icon">↗</span></span><span class="link-desc">Andrej Karpathy's zero-to-hero neural network series — best in class</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag video">video</span></div></a>
+        </div>
+      </div>
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">🏆 Practice & Competitions</span></div>
+        <div class="links-grid">
+          <a href="https://www.kaggle.com/learn" target="_blank" class="link-card"><span class="link-name">Kaggle Learn <span class="ext-icon">↗</span></span><span class="link-desc">Free micro-courses on ML, Python, SQL, and data science</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span><span class="link-tag cert">cert</span></div></a>
+          <a href="https://www.kaggle.com/competitions" target="_blank" class="link-card"><span class="link-name">Kaggle Competitions <span class="ext-icon">↗</span></span><span class="link-desc">Real-world ML competitions with prize money and community notebooks</span><div class="link-tags"><span class="link-tag practice">practice</span></div></a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== 6. DATA SCIENCE ========== -->
+  <section class="section" data-cat="datascience" id="sec-datascience">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon">📊</div>
+      <div>
+        <span class="section-title">Data Science & Analytics</span>
+        <span class="section-count">// stats · viz · pandas</span>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">🐼 Python Data Stack</span></div>
+        <div class="links-grid">
+          <a href="https://pandas.pydata.org/docs/getting_started/" target="_blank" class="link-card"><span class="link-name">Pandas Getting Started <span class="ext-icon">↗</span></span><span class="link-desc">Official pandas tutorials for data manipulation and analysis</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag docs">docs</span></div></a>
+          <a href="https://numpy.org/learn/" target="_blank" class="link-card"><span class="link-name">NumPy Learning <span class="ext-icon">↗</span></span><span class="link-desc">Official NumPy tutorials and absolute beginner's guide</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag docs">docs</span></div></a>
+          <a href="https://matplotlib.org/stable/tutorials/" target="_blank" class="link-card"><span class="link-name">Matplotlib Tutorials <span class="ext-icon">↗</span></span><span class="link-desc">Official Matplotlib plotting library tutorials</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag docs">docs</span></div></a>
+          <a href="https://seaborn.pydata.org/tutorial.html" target="_blank" class="link-card"><span class="link-name">Seaborn Tutorial <span class="ext-icon">↗</span></span><span class="link-desc">Statistical data visualization with Python — official tutorial</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag docs">docs</span></div></a>
+        </div>
+      </div>
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">📈 Statistics & Probability</span></div>
+        <div class="links-grid">
+          <a href="https://www.khanacademy.org/math/statistics-probability" target="_blank" class="link-card"><span class="link-name">Khan Academy Statistics <span class="ext-icon">↗</span></span><span class="link-desc">Free statistics and probability course — beginner to advanced</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag video">video</span></div></a>
+          <a href="https://seeing-theory.brown.edu" target="_blank" class="link-card"><span class="link-name">Seeing Theory — Brown Univ. <span class="ext-icon">↗</span></span><span class="link-desc">Visual introduction to probability and statistics — beautiful animations</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span></div></a>
+          <a href="https://www.statlearning.com" target="_blank" class="link-card"><span class="link-name">Introduction to Statistical Learning <span class="ext-icon">↗</span></span><span class="link-desc">Free textbook — ISLP with Python edition — essential for data science</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+        </div>
+      </div>
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">🖥️ Platforms & Courses</span></div>
+        <div class="links-grid">
+          <a href="https://www.datacamp.com/tracks/data-scientist-with-python" target="_blank" class="link-card"><span class="link-name">DataCamp Data Science Track <span class="ext-icon">↗</span></span><span class="link-desc">Structured Python data science career track with projects</span><div class="link-tags"><span class="link-tag interactive">interactive</span><span class="link-tag cert">cert</span></div></a>
+          <a href="https://www.coursera.org/professional-certificates/ibm-data-science" target="_blank" class="link-card"><span class="link-name">IBM Data Science — Coursera <span class="ext-icon">↗</span></span><span class="link-desc">IBM's 12-course professional certificate in data science</span><div class="link-tags"><span class="link-tag cert">cert</span><span class="link-tag video">video</span></div></a>
+          <a href="https://datasciencemasters.org" target="_blank" class="link-card"><span class="link-name">Open Source Data Science Masters <span class="ext-icon">↗</span></span><span class="link-desc">Free curated curriculum for learning data science from scratch</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== 7. CYBERSECURITY ========== -->
+  <section class="section" data-cat="security" id="sec-security">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon">🔐</div>
+      <div>
+        <span class="section-title">Cybersecurity</span>
+        <span class="section-count">// ethical hacking · cryptography · defense</span>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">🛡️ Fundamentals & Certifications</span></div>
+        <div class="links-grid">
+          <a href="https://www.cybrary.it" target="_blank" class="link-card"><span class="link-name">Cybrary <span class="ext-icon">↗</span></span><span class="link-desc">Free cybersecurity courses and cert prep — CompTIA, CEH, CISSP</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag cert">cert</span></div></a>
+          <a href="https://www.coursera.org/professional-certificates/google-cybersecurity" target="_blank" class="link-card"><span class="link-name">Google Cybersecurity Cert <span class="ext-icon">↗</span></span><span class="link-desc">Google's professional cybersecurity certificate on Coursera</span><div class="link-tags"><span class="link-tag cert">cert</span><span class="link-tag video">video</span></div></a>
+          <a href="https://www.comptia.org/training/self-study-it-certification" target="_blank" class="link-card"><span class="link-name">CompTIA Security+ Resources <span class="ext-icon">↗</span></span><span class="link-desc">Official CompTIA resources for Security+ certification preparation</span><div class="link-tags"><span class="link-tag cert">cert</span></div></a>
+        </div>
+      </div>
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">⚔️ Ethical Hacking & CTF</span></div>
+        <div class="links-grid">
+          <a href="https://tryhackme.com" target="_blank" class="link-card"><span class="link-name">TryHackMe <span class="ext-icon">↗</span></span><span class="link-desc">Learn cybersecurity through hands-on virtual labs and CTF challenges</span><div class="link-tags"><span class="link-tag interactive">interactive</span><span class="link-tag practice">practice</span></div></a>
+          <a href="https://www.hackthebox.com" target="_blank" class="link-card"><span class="link-name">Hack The Box <span class="ext-icon">↗</span></span><span class="link-desc">Advanced penetration testing labs and CTF challenges</span><div class="link-tags"><span class="link-tag practice">practice</span><span class="link-tag interactive">interactive</span></div></a>
+          <a href="https://portswigger.net/web-security" target="_blank" class="link-card"><span class="link-name">PortSwigger Web Security Academy <span class="ext-icon">↗</span></span><span class="link-desc">Free web security training — XSS, SQLi, CSRF, and more — lab-based</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span></div></a>
+          <a href="https://picoctf.org" target="_blank" class="link-card"><span class="link-name">picoCTF <span class="ext-icon">↗</span></span><span class="link-desc">Beginner-friendly CTF competition by Carnegie Mellon University</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag practice">practice</span></div></a>
+          <a href="https://overthewire.org/wargames/" target="_blank" class="link-card"><span class="link-name">OverTheWire Wargames <span class="ext-icon">↗</span></span><span class="link-desc">Security wargames to learn and practice security concepts via challenges</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag practice">practice</span></div></a>
+        </div>
+      </div>
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">🔑 Cryptography & Secure Coding</span></div>
+        <div class="links-grid">
+          <a href="https://cryptopals.com" target="_blank" class="link-card"><span class="link-name">The Cryptopals Challenges <span class="ext-icon">↗</span></span><span class="link-desc">Practical cryptography exercises by Matasano — hands-on learning</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag practice">practice</span></div></a>
+          <a href="https://owasp.org/www-project-top-ten/" target="_blank" class="link-card"><span class="link-name">OWASP Top 10 <span class="ext-icon">↗</span></span><span class="link-desc">The most critical web application security risks — essential reference</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag docs">docs</span></div></a>
+          <a href="https://www.coursera.org/learn/crypto" target="_blank" class="link-card"><span class="link-name">Cryptography I — Stanford <span class="ext-icon">↗</span></span><span class="link-desc">Stanford's cryptography course on Coursera — Dan Boneh</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag video">video</span></div></a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== 8. CLOUD COMPUTING ========== -->
+  <section class="section" data-cat="cloud" id="sec-cloud">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon">☁️</div>
+      <div>
+        <span class="section-title">Cloud Computing</span>
+        <span class="section-count">// AWS · Azure · GCP</span>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">🟠 Amazon Web Services (AWS)</span></div>
+        <div class="links-grid">
+          <a href="https://aws.amazon.com/training/digital/" target="_blank" class="link-card"><span class="link-name">AWS Skill Builder <span class="ext-icon">↗</span></span><span class="link-desc">Official AWS digital training — hundreds of free courses and labs</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag cert">cert</span></div></a>
+          <a href="https://www.coursera.org/learn/aws-fundamentals-going-cloud-native" target="_blank" class="link-card"><span class="link-name">AWS Fundamentals — Coursera <span class="ext-icon">↗</span></span><span class="link-desc">AWS going cloud native specialization for developers</span><div class="link-tags"><span class="link-tag cert">cert</span></div></a>
+          <a href="https://www.udemy.com/course/aws-certified-cloud-practitioner-new/" target="_blank" class="link-card"><span class="link-name">AWS Cloud Practitioner — Udemy <span class="ext-icon">↗</span></span><span class="link-desc">Stéphane Maarek's top-rated AWS CLF-C02 prep course</span><div class="link-tags"><span class="link-tag video">video</span><span class="link-tag cert">cert</span></div></a>
+        </div>
+      </div>
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">🔵 Microsoft Azure</span></div>
+        <div class="links-grid">
+          <a href="https://learn.microsoft.com/en-us/training/azure/" target="_blank" class="link-card"><span class="link-name">Microsoft Learn — Azure <span class="ext-icon">↗</span></span><span class="link-desc">Free official Azure learning paths and sandboxes from Microsoft</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span><span class="link-tag cert">cert</span></div></a>
+          <a href="https://www.coursera.org/specializations/microsoft-azure-fundamentals-az-900" target="_blank" class="link-card"><span class="link-name">AZ-900 Specialization — Coursera <span class="ext-icon">↗</span></span><span class="link-desc">Microsoft's official Azure Fundamentals certification prep</span><div class="link-tags"><span class="link-tag cert">cert</span></div></a>
+        </div>
+      </div>
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">🟡 Google Cloud Platform</span></div>
+        <div class="links-grid">
+          <a href="https://cloudskillsboost.google" target="_blank" class="link-card"><span class="link-name">Google Cloud Skills Boost <span class="ext-icon">↗</span></span><span class="link-desc">Official Google Cloud learning paths with Qwiklabs hands-on labs</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span><span class="link-tag cert">cert</span></div></a>
+          <a href="https://cloud.google.com/learn/training" target="_blank" class="link-card"><span class="link-name">GCP Training <span class="ext-icon">↗</span></span><span class="link-desc">Google Cloud's official training courses and certification paths</span><div class="link-tags"><span class="link-tag cert">cert</span></div></a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== 9. SYSTEMS (OS + Networks + Architecture) ========== -->
+  <section class="section" data-cat="systems" id="sec-systems">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon">🖧</div>
+      <div>
+        <span class="section-title">Systems: OS, Networks & Architecture</span>
+        <span class="section-count">// low-level foundations</span>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">🧰 Operating Systems</span></div>
+        <div class="links-grid">
+          <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/" target="_blank" class="link-card"><span class="link-name">OSTEP — Free OS Textbook <span class="ext-icon">↗</span></span><span class="link-desc">Operating Systems: Three Easy Pieces — the best free OS textbook</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+          <a href="https://www.geeksforgeeks.org/operating-systems/" target="_blank" class="link-card"><span class="link-name">GFG Operating Systems <span class="ext-icon">↗</span></span><span class="link-desc">Comprehensive OS tutorials — scheduling, memory, file systems</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+          <a href="https://ocw.mit.edu/courses/6-828-operating-system-engineering-fall-2012/" target="_blank" class="link-card"><span class="link-name">MIT 6.828 OS Engineering <span class="ext-icon">↗</span></span><span class="link-desc">MIT's OS course with JOS kernel labs — for serious systems learners</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+        </div>
+      </div>
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">🌐 Computer Networks</span></div>
+        <div class="links-grid">
+          <a href="https://beej.us/guide/bgnet/" target="_blank" class="link-card"><span class="link-name">Beej's Guide to Network Programming <span class="ext-icon">↗</span></span><span class="link-desc">Classic free guide to socket programming in C — clear and practical</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+          <a href="https://www.geeksforgeeks.org/computer-network-tutorials/" target="_blank" class="link-card"><span class="link-name">GFG Computer Networks <span class="ext-icon">↗</span></span><span class="link-desc">OSI model, TCP/IP, routing, DNS, HTTP and all networking fundamentals</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+          <a href="https://www.youtube.com/@NesoAcademy" target="_blank" class="link-card"><span class="link-name">Neso Academy <span class="ext-icon">↗</span></span><span class="link-desc">YouTube channel — excellent free lectures on OS, Networks, and DBMS</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag video">video</span></div></a>
+          <a href="https://www.netacad.com/courses/intro-cybersecurity" target="_blank" class="link-card"><span class="link-name">Cisco Networking Academy <span class="ext-icon">↗</span></span><span class="link-desc">Free networking courses from Cisco — CCNA prep and more</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag cert">cert</span></div></a>
+        </div>
+      </div>
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">⚡ Computer Architecture</span></div>
+        <div class="links-grid">
+          <a href="https://www.nand2tetris.org" target="_blank" class="link-card"><span class="link-name">Nand2Tetris <span class="ext-icon">↗</span></span><span class="link-desc">Build a modern computer from first principles — gates to OS</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span></div></a>
+          <a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/" target="_blank" class="link-card"><span class="link-name">MIT 6.004 — Computation Structures <span class="ext-icon">↗</span></span><span class="link-desc">Digital circuits, combinational logic, and computer architecture from MIT</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+          <a href="https://csapp.cs.cmu.edu" target="_blank" class="link-card"><span class="link-name">CS:APP — CMU <span class="ext-icon">↗</span></span><span class="link-desc">Computer Systems: A Programmer's Perspective — essential CMU textbook</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== 10. MOBILE DEVELOPMENT ========== -->
+  <section class="section" data-cat="mobile" id="sec-mobile">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon">📱</div>
+      <div>
+        <span class="section-title">Mobile Development</span>
+        <span class="section-count">// iOS · Android · Cross-platform</span>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">🍎 iOS / Swift</span></div>
+        <div class="links-grid">
+          <a href="https://developer.apple.com/tutorials/swiftui" target="_blank" class="link-card"><span class="link-name">SwiftUI Tutorials — Apple <span class="ext-icon">↗</span></span><span class="link-desc">Official interactive Apple tutorials for building iOS apps with SwiftUI</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span></div></a>
+          <a href="https://www.hackingwithswift.com" target="_blank" class="link-card"><span class="link-name">Hacking with Swift <span class="ext-icon">↗</span></span><span class="link-desc">Hundreds of free Swift tutorials — 100 Days of SwiftUI is excellent</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+          <a href="https://cs193p.sites.stanford.edu" target="_blank" class="link-card"><span class="link-name">Stanford CS193p — iOS Dev <span class="ext-icon">↗</span></span><span class="link-desc">Stanford's free iOS development course using SwiftUI</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag video">video</span></div></a>
+        </div>
+      </div>
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">🤖 Android / Kotlin</span></div>
+        <div class="links-grid">
+          <a href="https://developer.android.com/courses" target="_blank" class="link-card"><span class="link-name">Android Developer Courses <span class="ext-icon">↗</span></span><span class="link-desc">Official Google-made Android dev training — Kotlin and Jetpack Compose</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span></div></a>
+          <a href="https://www.udacity.com/course/developing-android-apps-with-kotlin--ud9012" target="_blank" class="link-card"><span class="link-name">Android Dev with Kotlin — Udacity <span class="ext-icon">↗</span></span><span class="link-desc">Google-collaborated Android Kotlin course by Udacity</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+        </div>
+      </div>
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">🦋 Flutter / React Native</span></div>
+        <div class="links-grid">
+          <a href="https://flutter.dev/learn" target="_blank" class="link-card"><span class="link-name">Flutter — Learn <span class="ext-icon">↗</span></span><span class="link-desc">Official Flutter learning resources, codelabs, and documentation</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span></div></a>
+          <a href="https://docs.flutter.dev/get-started/codelab" target="_blank" class="link-card"><span class="link-name">Flutter Codelabs <span class="ext-icon">↗</span></span><span class="link-desc">Hands-on Flutter codelabs — build your first Flutter app step by step</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span></div></a>
+          <a href="https://reactnative.dev/docs/getting-started" target="_blank" class="link-card"><span class="link-name">React Native Docs <span class="ext-icon">↗</span></span><span class="link-desc">Official React Native documentation and getting started guide</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag docs">docs</span></div></a>
+          <a href="https://www.reactnative.express" target="_blank" class="link-card"><span class="link-name">React Native Express <span class="ext-icon">↗</span></span><span class="link-desc">Comprehensive interactive guide to React Native development</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span></div></a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== 11. DEVOPS ========== -->
+  <section class="section" data-cat="devops" id="sec-devops">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon">⚙️</div>
+      <div>
+        <span class="section-title">DevOps & Infrastructure</span>
+        <span class="section-count">// Docker · K8s · CI/CD</span>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">🐳 Docker & Containers</span></div>
+        <div class="links-grid">
+          <a href="https://docs.docker.com/get-started/" target="_blank" class="link-card"><span class="link-name">Docker Get Started <span class="ext-icon">↗</span></span><span class="link-desc">Official Docker tutorial — containerize your first app step by step</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag docs">docs</span></div></a>
+          <a href="https://labs.play-with-docker.com" target="_blank" class="link-card"><span class="link-name">Play with Docker <span class="ext-icon">↗</span></span><span class="link-desc">Free Docker playground in the browser — no install needed</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span></div></a>
+        </div>
+      </div>
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">☸️ Kubernetes</span></div>
+        <div class="links-grid">
+          <a href="https://kubernetes.io/docs/tutorials/" target="_blank" class="link-card"><span class="link-name">Kubernetes Tutorials <span class="ext-icon">↗</span></span><span class="link-desc">Official Kubernetes tutorials — deploying apps and interactive lessons</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span><span class="link-tag docs">docs</span></div></a>
+          <a href="https://killercoda.com/kubernetes" target="_blank" class="link-card"><span class="link-name">Killercoda Kubernetes <span class="ext-icon">↗</span></span><span class="link-desc">Free browser-based Kubernetes interactive scenarios and labs</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span></div></a>
+        </div>
+      </div>
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">🔄 CI/CD & IaC</span></div>
+        <div class="links-grid">
+          <a href="https://docs.github.com/en/actions/learn-github-actions" target="_blank" class="link-card"><span class="link-name">GitHub Actions Docs <span class="ext-icon">↗</span></span><span class="link-desc">Learn GitHub Actions CI/CD workflows from the official documentation</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag docs">docs</span></div></a>
+          <a href="https://developer.hashicorp.com/terraform/tutorials" target="_blank" class="link-card"><span class="link-name">Terraform Tutorials — HashiCorp <span class="ext-icon">↗</span></span><span class="link-desc">Official Terraform tutorials for Infrastructure as Code</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span></div></a>
+          <a href="https://www.roadmap.sh/devops" target="_blank" class="link-card"><span class="link-name">DevOps Roadmap <span class="ext-icon">↗</span></span><span class="link-desc">Community-driven DevOps learning roadmap — know what to learn next</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+          <a href="https://linuxjourney.com" target="_blank" class="link-card"><span class="link-name">Linux Journey <span class="ext-icon">↗</span></span><span class="link-desc">Free guided Linux learning — from basics to system admin</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span></div></a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== 12. SOFTWARE ENGINEERING ========== -->
+  <section class="section" data-cat="swe" id="sec-swe">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon">🏗️</div>
+      <div>
+        <span class="section-title">Software Engineering</span>
+        <span class="section-count">// design · patterns · system design</span>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">📐 System Design</span></div>
+        <div class="links-grid">
+          <a href="https://github.com/donnemartin/system-design-primer" target="_blank" class="link-card"><span class="link-name">System Design Primer <span class="ext-icon">↗</span></span><span class="link-desc">GitHub's most-starred system design resource — 250k+ stars</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+          <a href="https://bytebytego.com" target="_blank" class="link-card"><span class="link-name">ByteByteGo <span class="ext-icon">↗</span></span><span class="link-desc">System design explained with beautiful visuals by Alex Xu</span><div class="link-tags"><span class="link-tag video">video</span></div></a>
+          <a href="https://www.educative.io/courses/grokking-the-system-design-interview" target="_blank" class="link-card"><span class="link-name">Grokking System Design — Educative <span class="ext-icon">↗</span></span><span class="link-desc">Popular system design interview prep course with real-world examples</span><div class="link-tags"><span class="link-tag interactive">interactive</span></div></a>
+          <a href="https://highscalability.com" target="_blank" class="link-card"><span class="link-name">High Scalability <span class="ext-icon">↗</span></span><span class="link-desc">Real-world architecture case studies — how big companies scale</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+        </div>
+      </div>
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">🎨 Design Patterns</span></div>
+        <div class="links-grid">
+          <a href="https://refactoring.guru/design-patterns" target="_blank" class="link-card"><span class="link-name">Refactoring.Guru — Design Patterns <span class="ext-icon">↗</span></span><span class="link-desc">Design patterns explained with real-world analogies and code examples</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+          <a href="https://www.patterns.dev" target="_blank" class="link-card"><span class="link-name">Patterns.dev <span class="ext-icon">↗</span></span><span class="link-desc">Modern JavaScript design patterns for web apps — free online book</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+          <a href="https://sourcemaking.com/design_patterns" target="_blank" class="link-card"><span class="link-name">SourceMaking <span class="ext-icon">↗</span></span><span class="link-desc">Classic GoF patterns, anti-patterns, and refactoring guides</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+        </div>
+      </div>
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">🔧 Version Control & Tooling</span></div>
+        <div class="links-grid">
+          <a href="https://git-scm.com/book/en/v2" target="_blank" class="link-card"><span class="link-name">Pro Git Book <span class="ext-icon">↗</span></span><span class="link-desc">The definitive free Git book — everything about version control</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+          <a href="https://learngitbranching.js.org" target="_blank" class="link-card"><span class="link-name">Learn Git Branching <span class="ext-icon">↗</span></span><span class="link-desc">Interactive visual Git tutorial — branches, rebasing, merging</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span></div></a>
+          <a href="https://www.conventionalcommits.org" target="_blank" class="link-card"><span class="link-name">Conventional Commits <span class="ext-icon">↗</span></span><span class="link-desc">A specification for adding human and machine readable meaning to commits</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag docs">docs</span></div></a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== 13. MATHEMATICS FOR CS ========== -->
+  <section class="section" data-cat="math" id="sec-math">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon">∑</div>
+      <div>
+        <span class="section-title">Mathematics for Computer Science</span>
+        <span class="section-count">// discrete math · linear algebra · calculus</span>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">📐 Discrete Mathematics</span></div>
+        <div class="links-grid">
+          <a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/" target="_blank" class="link-card"><span class="link-name">MIT 6.042J — Math for CS <span class="ext-icon">↗</span></span><span class="link-desc">MIT's Mathematics for Computer Science — logic, proofs, combinatorics</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag video">video</span></div></a>
+          <a href="https://www.khanacademy.org/computing/computer-science" target="_blank" class="link-card"><span class="link-name">Khan Academy CS Math <span class="ext-icon">↗</span></span><span class="link-desc">Algorithms, cryptography, and information theory from Khan Academy</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span></div></a>
+        </div>
+      </div>
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">🔢 Linear Algebra</span></div>
+        <div class="links-grid">
+          <a href="https://www.3blue1brown.com/topics/linear-algebra" target="_blank" class="link-card"><span class="link-name">3Blue1Brown — Essence of Linear Algebra <span class="ext-icon">↗</span></span><span class="link-desc">Beautiful visual intuition for linear algebra — Grant Sanderson's masterpiece</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag video">video</span></div></a>
+          <a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/" target="_blank" class="link-card"><span class="link-name">MIT 18.06 — Linear Algebra <span class="ext-icon">↗</span></span><span class="link-desc">Gilbert Strang's legendary linear algebra lectures from MIT OpenCourseWare</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag video">video</span></div></a>
+          <a href="https://www.khanacademy.org/math/linear-algebra" target="_blank" class="link-card"><span class="link-name">Khan Academy Linear Algebra <span class="ext-icon">↗</span></span><span class="link-desc">Khan Academy's free linear algebra course — vectors to eigenvalues</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag video">video</span></div></a>
+        </div>
+      </div>
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">📈 Calculus & Probability</span></div>
+        <div class="links-grid">
+          <a href="https://www.3blue1brown.com/topics/calculus" target="_blank" class="link-card"><span class="link-name">3Blue1Brown — Essence of Calculus <span class="ext-icon">↗</span></span><span class="link-desc">Visual calculus series — intuitions before formulas</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag video">video</span></div></a>
+          <a href="https://brilliant.org/courses/" target="_blank" class="link-card"><span class="link-name">Brilliant.org <span class="ext-icon">↗</span></span><span class="link-desc">Engaging interactive courses on math, science, and CS — problem-solving focus</span><div class="link-tags"><span class="link-tag interactive">interactive</span></div></a>
+          <a href="https://www.khanacademy.org/math/calculus-1" target="_blank" class="link-card"><span class="link-name">Khan Academy Calculus <span class="ext-icon">↗</span></span><span class="link-desc">Complete free calculus curriculum — limits to integrals</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag interactive">interactive</span></div></a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== 14. COMPETITIVE PROGRAMMING ========== -->
+  <section class="section" data-cat="cp" id="sec-cp">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon">🏆</div>
+      <div>
+        <span class="section-title">Competitive Programming</span>
+        <span class="section-count">// contests · olympiads</span>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">🏁 Competition Platforms</span></div>
+        <div class="links-grid">
+          <a href="https://codeforces.com" target="_blank" class="link-card"><span class="link-name">Codeforces <span class="ext-icon">↗</span></span><span class="link-desc">The most active competitive programming platform — rated contests</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag practice">practice</span></div></a>
+          <a href="https://atcoder.jp" target="_blank" class="link-card"><span class="link-name">AtCoder <span class="ext-icon">↗</span></span><span class="link-desc">High-quality competitive programming contests from Japan</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag practice">practice</span></div></a>
+          <a href="https://www.codechef.com" target="_blank" class="link-card"><span class="link-name">CodeChef <span class="ext-icon">↗</span></span><span class="link-desc">Monthly contests, practice problems, and tutorials for CP</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag practice">practice</span></div></a>
+          <a href="https://cses.fi/problemset/" target="_blank" class="link-card"><span class="link-name">CSES Problem Set <span class="ext-icon">↗</span></span><span class="link-desc">300 curated CP problems — excellent for building fundamentals</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag practice">practice</span></div></a>
+          <a href="https://www.spoj.com" target="_blank" class="link-card"><span class="link-name">SPOJ <span class="ext-icon">↗</span></span><span class="link-desc">Classic competitive programming judge with thousands of problems</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag practice">practice</span></div></a>
+        </div>
+      </div>
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">📘 Learning Resources</span></div>
+        <div class="links-grid">
+          <a href="https://usaco.guide" target="_blank" class="link-card"><span class="link-name">USACO Guide <span class="ext-icon">↗</span></span><span class="link-desc">Structured guide for USACO and competitive programming — bronze to platinum</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+          <a href="https://cp-algorithms.com" target="_blank" class="link-card"><span class="link-name">CP-Algorithms <span class="ext-icon">↗</span></span><span class="link-desc">Comprehensive algorithms reference for competitive programming</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+          <a href="https://codeforces.com/blog/entry/23054" target="_blank" class="link-card"><span class="link-name">How to Start CP — Codeforces Blog <span class="ext-icon">↗</span></span><span class="link-desc">Community guide on how to start competitive programming effectively</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== 15. CAREER ========== -->
+  <section class="section" data-cat="career" id="sec-career">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon">🎯</div>
+      <div>
+        <span class="section-title">Career & Interview Prep</span>
+        <span class="section-count">// jobs · interviews · portfolio</span>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">💼 Interview Preparation</span></div>
+        <div class="links-grid">
+          <a href="https://leetcode.com/problemset/" target="_blank" class="link-card"><span class="link-name">LeetCode <span class="ext-icon">↗</span></span><span class="link-desc">The standard for coding interview practice — essential for FAANG prep</span><div class="link-tags"><span class="link-tag practice">practice</span><span class="link-tag interactive">interactive</span></div></a>
+          <a href="https://www.pramp.com" target="_blank" class="link-card"><span class="link-name">Pramp <span class="ext-icon">↗</span></span><span class="link-desc">Free peer-to-peer mock technical interviews — practice in real format</span><div class="link-tags"><span class="link-tag free">free</span><span class="link-tag practice">practice</span></div></a>
+          <a href="https://www.interviewing.io" target="_blank" class="link-card"><span class="link-name">interviewing.io <span class="ext-icon">↗</span></span><span class="link-desc">Anonymous mock interviews with FAANG engineers — record and review</span><div class="link-tags"><span class="link-tag practice">practice</span></div></a>
+          <a href="https://techinterviewhandbook.org" target="_blank" class="link-card"><span class="link-name">Tech Interview Handbook <span class="ext-icon">↗</span></span><span class="link-desc">Free, curated content for technical interviews — from resume to offer</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+        </div>
+      </div>
+
+      <div class="sub-group">
+        <div class="sub-header"><span class="sub-title">🗺️ Learning Roadmaps</span></div>
+        <div class="links-grid">
+          <a href="https://roadmap.sh" target="_blank" class="link-card"><span class="link-name">Roadmap.sh <span class="ext-icon">↗</span></span><span class="link-desc">Community-driven developer roadmaps for every specialization</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+          <a href="https://github.com/ossu/computer-science" target="_blank" class="link-card"><span class="link-name">OSSU — Open Source CS Degree <span class="ext-icon">↗</span></span><span class="link-desc">Free self-taught path to a world-class CS education — curated by community</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+          <a href="https://teachyourselfcs.com" target="_blank" class="link-card"><span class="link-name">Teach Yourself CS <span class="ext-icon">↗</span></span><span class="link-desc">Curated recommendations for self-taught software engineers — excellent</span><div class="link-tags"><span class="link-tag free">free</span></div></a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Built with 💚 as an open resource for learners everywhere &nbsp;·&nbsp; Links verified 2025–2026</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
